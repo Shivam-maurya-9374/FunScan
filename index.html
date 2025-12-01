@@ -1,0 +1,2091 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🤣🔥 Ultra Fun Personality Test - सुपर अपग्रेडेड</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        /* लोडिंग पेज स्टाइल */
+        #loadingPage {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease;
+        }
+        
+        .loading-content {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        }
+        
+        .loading-logo {
+            font-size: 4.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #FFD700, #FF69B4, #1E90FF);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: logoGlow 2s infinite alternate;
+        }
+        
+        @keyframes logoGlow {
+            0% { filter: hue-rotate(0deg); transform: scale(1); }
+            100% { filter: hue-rotate(360deg); transform: scale(1.1); }
+        }
+        
+        .loading-title {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            color: #FFD700;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+        }
+        
+        .loading-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .loading-spinner {
+            width: 80px;
+            height: 80px;
+            position: relative;
+            margin: 20px auto;
+        }
+        
+        .spinner-circle {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 4px solid transparent;
+            border-top-color: #FFD700;
+            animation: spin 1s linear infinite;
+        }
+        
+        .spinner-circle:nth-child(2) {
+            border-top-color: #FF69B4;
+            animation: spin 1.5s linear infinite;
+            width: 70%;
+            height: 70%;
+            top: 15%;
+            left: 15%;
+        }
+        
+        .spinner-circle:nth-child(3) {
+            border-top-color: #1E90FF;
+            animation: spin 2s linear infinite;
+            width: 50%;
+            height: 50%;
+            top: 25%;
+            left: 25%;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .loading-progress {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            margin: 30px 0 20px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .loading-progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #FF69B4, #FFD700, #1E90FF);
+            border-radius: 10px;
+            transition: width 4s linear;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .loading-progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: shimmer 1.5s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .loading-stats {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            margin-top: 15px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+        
+        .loading-emoji {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0;
+            animation: emojiFloat 3s linear infinite;
+        }
+        
+        @keyframes emojiFloat {
+            0% { transform: translateY(100px) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+        
+        .loading-tip {
+            margin-top: 25px;
+            padding: 15px;
+            background: rgba(255, 215, 0, 0.1);
+            border-radius: 15px;
+            border-left: 4px solid #FFD700;
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .loading-tip i {
+            color: #FFD700;
+            margin-right: 10px;
+        }
+        
+        /* मुख्य कंटेंट - शुरुआत में छुपा हुआ */
+        #mainContent {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        /* बाकी स्टाइल्स आपके मूल कोड की तरह ही रहेंगी */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Noto Sans', 'Segoe UI Emoji', 'Segoe UI Symbol', sans-serif;
+        }
+        
+        :root {
+            --yellow: #FFD700;
+            --pink: #FF69B4;
+            --red: #FF4757;
+            --blue: #1E90FF;
+            --purple: #9C27B0;
+            --green: #2ECC71;
+            --orange: #FF9800;
+            --cyan: #00D2D3;
+            --dark: #121212;
+            --light: #f8f9fa;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --gradient-5: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            color: white;
+            min-height: 100vh;
+            padding: 10px;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        /* Particles Animation */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -2;
+        }
+        
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 20s infinite linear;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0) translateX(0) rotate(0deg); }
+            33% { transform: translateY(30vh) translateX(30vw) rotate(120deg); }
+            66% { transform: translateY(60vh) translateX(-20vw) rotate(240deg); }
+            100% { transform: translateY(0) translateX(0) rotate(360deg); }
+        }
+        
+        /* Emoji Rain */
+        .emoji-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .emoji {
+            position: absolute;
+            font-size: 28px;
+            opacity: 0;
+            animation: rain linear forwards;
+            text-shadow: 0 0 10px currentColor;
+        }
+        
+        @keyframes rain {
+            0% { top: -50px; opacity: 0; transform: scale(0.5); }
+            10% { opacity: 1; transform: scale(1); }
+            90% { opacity: 1; }
+            100% { top: 100vh; opacity: 0; transform: scale(0.5); }
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        /* Header with Glassmorphism */
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 20px 15px;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px) saturate(180%);
+            -webkit-backdrop-filter: blur(15px) saturate(180%);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--pink), var(--yellow), var(--blue));
+            animation: headerGlow 3s infinite alternate;
+        }
+        
+        @keyframes headerGlow {
+            0% { background: linear-gradient(90deg, var(--pink), var(--yellow), var(--blue)); }
+            100% { background: linear-gradient(90deg, var(--blue), var(--yellow), var(--pink)); }
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+            color: white;
+            text-shadow: 0 2px 10px rgba(255, 215, 0, 0.5);
+            background: linear-gradient(45deg, var(--yellow), var(--pink), var(--blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: titleGlow 3s infinite alternate;
+        }
+        
+        @keyframes titleGlow {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+        
+        .tagline {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+        
+        /* Steps with 3D Effect */
+        .step {
+            display: none;
+            padding: 25px 20px;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+            position: relative;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.5s ease;
+        }
+        
+        .step:hover {
+            transform: translateY(-5px) rotateX(2deg);
+        }
+        
+        .step.active {
+            display: block;
+            animation: slideUp 0.5s ease;
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        
+        /* Questions */
+        .question {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            color: var(--yellow);
+            text-align: center;
+            line-height: 1.4;
+            font-weight: 600;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Options with Hover Effects */
+        .options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .option {
+            padding: 20px 15px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+            border-radius: 20px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            font-size: 1.1rem;
+            position: relative;
+            overflow: hidden;
+            min-height: 120px;
+        }
+        
+        .option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .option:hover {
+            background: linear-gradient(135deg, rgba(255,215,0,0.15), rgba(255,105,180,0.1));
+            transform: translateY(-8px) scale(1.02);
+            border-color: var(--yellow);
+            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.2);
+        }
+        
+        .option:hover::before {
+            opacity: 1;
+        }
+        
+        .option.selected {
+            background: linear-gradient(135deg, rgba(255,215,0,0.25), rgba(255,105,180,0.2));
+            border-color: var(--yellow);
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 15px rgba(255, 215, 0, 0.3); }
+            50% { box-shadow: 0 0 25px rgba(255, 215, 0, 0.5); }
+            100% { box-shadow: 0 0 15px rgba(255, 215, 0, 0.3); }
+        }
+        
+        .option-emoji {
+            font-size: 2.8rem;
+            margin-bottom: 12px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+            transition: transform 0.3s;
+        }
+        
+        .option:hover .option-emoji {
+            transform: scale(1.2) rotate(5deg);
+        }
+        
+        /* Progress Bar */
+        .progress-container {
+            margin: 20px 0 25px;
+            padding: 0 10px;
+        }
+        
+        .progress-top {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+        
+        .progress-bar {
+            height: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.3);
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--pink), var(--yellow));
+            width: 0%;
+            border-radius: 10px;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        /* Buttons with Gradient */
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+            gap: 15px;
+        }
+        
+        button {
+            padding: 16px 25px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            flex: 1;
+            min-width: 140px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: inherit;
+            z-index: -1;
+            transition: opacity 0.3s;
+        }
+        
+        button::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+            z-index: -1;
+        }
+        
+        button:hover::after {
+            transform: translateX(100%);
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        button:active {
+            transform: translateY(-1px);
+        }
+        
+        .btn-next {
+            background: linear-gradient(135deg, var(--pink), var(--purple));
+            color: white;
+        }
+        
+        .btn-prev {
+            background: linear-gradient(135deg, var(--blue), var(--cyan));
+            color: white;
+        }
+        
+        .btn-restart {
+            background: linear-gradient(135deg, var(--green), var(--cyan));
+            color: white;
+            margin: 20px auto;
+            max-width: 300px;
+        }
+        
+        .btn-share {
+            background: linear-gradient(135deg, var(--blue), var(--purple));
+            color: white;
+        }
+        
+        .btn-download {
+            background: linear-gradient(135deg, var(--green), #1E90FF);
+            color: white;
+        }
+        
+        /* Result Container */
+        .result-container {
+            text-align: center;
+            animation: fadeIn 1s ease;
+        }
+        
+        /* Personality Type with 3D Effect */
+        .personality-type {
+            font-size: 2.5rem;
+            margin: 25px 0;
+            padding: 25px 20px;
+            border-radius: 25px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+            animation: typeReveal 1s ease;
+            transform-style: preserve-3d;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+        
+        @keyframes typeReveal {
+            0% { transform: scale(0.5) rotateX(90deg); opacity: 0; }
+            100% { transform: scale(1) rotateX(0); opacity: 1; }
+        }
+        
+        .personality-type::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--yellow), var(--pink), var(--blue), var(--green));
+            z-index: -1;
+            filter: blur(20px);
+            opacity: 0.5;
+            animation: borderGlow 3s infinite alternate;
+        }
+        
+        @keyframes borderGlow {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.7; }
+        }
+        
+        /* Scores Container with Glassmorphism */
+        .scores-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .score {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 20px;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .score:hover {
+            transform: translateY(-5px);
+        }
+        
+        .score::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 8px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--green), var(--blue));
+        }
+        
+        .score:nth-child(2)::before { background: linear-gradient(to bottom, var(--pink), var(--purple)); }
+        .score:nth-child(3)::before { background: linear-gradient(to bottom, var(--blue), var(--cyan)); }
+        .score:nth-child(4)::before { background: linear-gradient(to bottom, var(--red), var(--orange)); }
+        .score:nth-child(5)::before { background: linear-gradient(to bottom, var(--purple), var(--pink)); }
+        .score:nth-child(6)::before { background: linear-gradient(to bottom, var(--yellow), var(--orange)); }
+        
+        .score-label {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .score-bar {
+            height: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            margin-top: 15px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.3);
+        }
+        
+        .score-fill {
+            height: 100%;
+            border-radius: 10px;
+            width: 0%;
+            transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            background: linear-gradient(90deg, var(--green), var(--blue));
+        }
+        
+        .score:nth-child(2) .score-fill { background: linear-gradient(90deg, var(--pink), var(--purple)); }
+        .score:nth-child(3) .score-fill { background: linear-gradient(90deg, var(--blue), var(--cyan)); }
+        .score:nth-child(4) .score-fill { background: linear-gradient(90deg, var(--red), var(--orange)); }
+        .score:nth-child(5) .score-fill { background: linear-gradient(90deg, var(--purple), var(--pink)); }
+        .score:nth-child(6) .score-fill { background: linear-gradient(90deg, var(--yellow), var(--orange)); }
+        
+        /* Extra Results Grid */
+        .extra-results {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .result-box {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 20px;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .result-box:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.08);
+        }
+        
+        .result-box h3 {
+            color: var(--yellow);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        /* Share Card with 3D Flip */
+        .share-card-container {
+            perspective: 1500px;
+            margin: 30px auto;
+            max-width: 500px;
+        }
+        
+        .share-card {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border-radius: 25px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            border: 3px solid transparent;
+            background-clip: padding-box;
+        }
+        
+        .share-card:hover {
+            transform: rotateY(10deg) rotateX(5deg);
+        }
+        
+        .share-card::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            background: linear-gradient(45deg, var(--pink), var(--yellow), var(--blue));
+            z-index: -1;
+            border-radius: 28px;
+            opacity: 0.5;
+            animation: cardBorder 3s infinite alternate;
+        }
+        
+        @keyframes cardBorder {
+            0% { opacity: 0.3; filter: hue-rotate(0deg); }
+            100% { opacity: 0.7; filter: hue-rotate(360deg); }
+        }
+        
+        .share-title {
+            text-align: center;
+            color: var(--yellow);
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+        
+        .share-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            align-items: center;
+        }
+        
+        .share-emoji {
+            font-size: 5rem;
+            text-align: center;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .card-details {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .card-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
+        }
+        
+        .card-label {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1rem;
+        }
+        
+        .card-value {
+            font-weight: bold;
+            color: var(--yellow);
+            font-size: 1.1rem;
+            text-align: right;
+        }
+        
+        .share-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .share-buttons button {
+            flex: 1;
+            min-width: 160px;
+        }
+        
+        /* Lucky Color Display */
+        .lucky-color {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-left: 10px;
+            vertical-align: middle;
+            border: 3px solid white;
+            box-shadow: 0 0 10px currentColor;
+            animation: colorPulse 2s infinite alternate;
+        }
+        
+        @keyframes colorPulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+        
+        /* Footer */
+        .footer-note {
+            text-align: center;
+            margin-top: 30px;
+            color: rgba(255, 255, 255, 0.6);
+            font-style: italic;
+            padding: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.95rem;
+        }
+        
+        /* Feature Toggle Buttons */
+        .feature-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+        
+        .toggle-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--purple);
+            color: white;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+        
+        .toggle-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        /* Confetti Effect */
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            display: none;
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 20px;
+            opacity: 0;
+            animation: confettiFall 5s linear forwards;
+        }
+        
+        @keyframes confettiFall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+        
+        /* Mobile Optimizations */
+        @media (max-width: 768px) {
+            .loading-title {
+                font-size: 1.8rem;
+            }
+            
+            .loading-logo {
+                font-size: 3.5rem;
+            }
+            
+            .loading-content {
+                padding: 20px;
+            }
+            
+            .container {
+                padding: 5px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .question {
+                font-size: 1.2rem;
+                padding: 0 5px;
+            }
+            
+            .options {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            
+            .option {
+                padding: 18px 12px;
+                min-height: 110px;
+            }
+            
+            .option-emoji {
+                font-size: 2.5rem;
+            }
+            
+            .personality-type {
+                font-size: 1.8rem;
+                padding: 20px 15px;
+            }
+            
+            .scores-container,
+            .extra-results {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .share-content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .share-emoji {
+                font-size: 4rem;
+            }
+            
+            .buttons {
+                flex-direction: column;
+                gap: 12px;
+            }
+            
+            button {
+                width: 100%;
+                padding: 14px 20px;
+            }
+            
+            .share-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .share-buttons button {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .feature-toggle {
+                bottom: 10px;
+                right: 10px;
+            }
+            
+            .toggle-btn {
+                width: 45px;
+                height: 45px;
+                font-size: 1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .loading-title {
+                font-size: 1.5rem;
+            }
+            
+            .loading-subtitle {
+                font-size: 1rem;
+            }
+            
+            .loading-logo {
+                font-size: 2.8rem;
+            }
+            
+            .loading-spinner {
+                width: 60px;
+                height: 60px;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+            }
+            
+            .tagline {
+                font-size: 0.9rem;
+            }
+            
+            .personality-type {
+                font-size: 1.5rem;
+            }
+            
+            .result-box h3 {
+                font-size: 1.2rem;
+            }
+            
+            .share-title {
+                font-size: 1.5rem;
+            }
+        }
+        
+        /* Dark Mode Support */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0d0d0d 100%);
+            }
+            
+            .step, .score, .result-box, header {
+                background: rgba(30, 30, 30, 0.7);
+            }
+        }
+        
+        /* Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- लोडिंग पेज -->
+    <div id="loadingPage">
+        <div class="loading-content">
+            <div class="loading-logo">🤣🔥</div>
+            <h1 class="loading-title">अल्ट्रा फनी पर्सनैलिटी टेस्ट</h1>
+            <p class="loading-subtitle">आपकी Personality Analysis की तैयारी हो रही है...</p>
+            
+            <div class="loading-spinner">
+                <div class="spinner-circle"></div>
+                <div class="spinner-circle"></div>
+                <div class="spinner-circle"></div>
+            </div>
+            
+            <div class="loading-progress">
+                <div class="loading-progress-bar" id="loadingBar"></div>
+            </div>
+            
+            <div class="loading-stats">
+                <span>Loading Questions...</span>
+                <span id="loadingPercent">0%</span>
+            </div>
+            
+            <div class="loading-tip">
+                <i class="fas fa-lightbulb"></i>
+                <span id="loadingTip">Tip: Be honest for the most accurate results!</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- मुख्य कंटेंट (शुरुआत में छुपा हुआ) -->
+    <div id="mainContent">
+        <!-- Particles Background -->
+        <div class="particles" id="particles"></div>
+        
+        <!-- Emoji Rain -->
+        <div class="emoji-rain" id="emojiRain"></div>
+        
+        <!-- Confetti Container -->
+        <div class="confetti-container" id="confettiContainer"></div>
+        
+        <!-- Feature Toggle Buttons -->
+        <div class="feature-toggle">
+            <button class="toggle-btn" onclick="toggleDarkMode()" title="Dark Mode">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button class="toggle-btn" onclick="toggleSound()" title="Sound On/Off">
+                <i class="fas fa-volume-up"></i>
+            </button>
+            <button class="toggle-btn" onclick="showConfetti()" title="Celebrate!">
+                <i class="fas fa-party-horn"></i>
+            </button>
+        </div>
+        
+        <div class="container">
+            <header>
+                <h1>🤣🔥 अल्ट्रा फनी पर्सनैलिटी टेस्ट</h1>
+                <p class="tagline">अपनी असली personality को डिस्कवर करो! 15+ unique features, animations और shareable results!</p>
+                <div class="progress-container">
+                    <div class="progress-top">
+                        <span id="progressText">सवाल 1 / 10</span>
+                        <span id="progressPercent">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Introduction -->
+            <div class="step active" id="step0">
+                <h2 style="color: var(--yellow); margin-bottom: 20px;">🎮 टेस्ट शुरू करें!</h2>
+                <p style="margin-bottom: 25px; line-height: 1.6; font-size: 1.1rem;">
+                    यह टेस्ट आपकी hidden personality को reveal करेगा। 10 funny questions के जवाब दें और अपने बारे में amazing facts discover करें!
+                </p>
+                
+                <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 20px; margin-bottom: 25px;">
+                    <h3 style="color: var(--pink); margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-star"></i> Special Features
+                    </h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                        <div style="background: rgba(255,255,255,0.03); padding: 15px; border-radius: 15px; border-left: 4px solid var(--green);">
+                            <div style="color: var(--green); font-weight: bold; margin-bottom: 5px;">🎯 Accurate Results</div>
+                            <div style="font-size: 0.9rem; opacity: 0.9;">AI-based analysis</div>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.03); padding: 15px; border-radius: 15px; border-left: 4px solid var(--blue);">
+                            <div style="color: var(--blue); font-weight: bold; margin-bottom: 5px;">🎨 Beautiful Design</div>
+                            <div style="font-size: 0.9rem; opacity: 0.9;">Mobile optimized</div>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.03); padding: 15px; border-radius: 15px; border-left: 4px solid var(--purple);">
+                            <div style="color: var(--purple); font-weight: bold; margin-bottom: 5px;">📱 Shareable Card</div>
+                            <div style="font-size: 0.9rem; opacity: 0.9;">Instagram ready</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="text-align: center;">
+                    <button class="btn-next" onclick="startTest()" style="padding: 18px 40px; font-size: 1.2rem;">
+                        <i class="fas fa-play-circle"></i> टेस्ट शुरू करें
+                    </button>
+                    <p style="margin-top: 15px; font-size: 0.9rem; opacity: 0.8;">
+                        ⚡ 2-3 minutes | 🎯 10 questions | 😂 100% fun
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Questions Container -->
+            <div class="step" id="questionsContainer"></div>
+            
+            <!-- Results -->
+            <div class="step" id="stepResult">
+                <div class="result-container">
+                    <!-- Celebration Message -->
+                    <div id="celebrationMessage" style="display: none;">
+                        <div style="font-size: 4rem; margin-bottom: 10px;">🎉</div>
+                        <h3 style="color: var(--yellow); margin-bottom: 10px;">Congratulations!</h3>
+                        <p style="margin-bottom: 20px;">Your results are ready!</p>
+                    </div>
+                    
+                    <h2 style="color: var(--pink); margin-bottom: 10px;">🎊 Your Personality Results</h2>
+                    <p style="margin-bottom: 25px; opacity: 0.9;">Here's what makes you unique!</p>
+                    
+                    <!-- Personality Type -->
+                    <div class="personality-type" id="personalityType">
+                        <div id="typeName">Emoji Beast 😈</div>
+                        <div id="typeDescription" style="font-size: 1rem; margin-top: 10px; opacity: 0.9;"></div>
+                    </div>
+                    
+                    <!-- Scores -->
+                    <h3 style="color: var(--yellow); margin: 30px 0 20px; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                        <i class="fas fa-chart-line"></i> Your Personality Scores
+                    </h3>
+                    <div class="scores-container" id="scoresContainer"></div>
+                    
+                    <!-- Detailed Analysis -->
+                    <div style="background: rgba(255,255,255,0.05); padding: 25px; border-radius: 20px; margin: 30px 0;">
+                        <h3 style="color: var(--pink); margin-bottom: 20px; text-align: center;">
+                            <i class="fas fa-user-circle"></i> Detailed Analysis
+                        </h3>
+                        <div id="detailedAnalysis" style="line-height: 1.6;"></div>
+                    </div>
+                    
+                    <!-- Extra Results -->
+                    <h3 style="color: var(--yellow); margin: 30px 0 20px; text-align: center;">
+                        <i class="fas fa-gem"></i> Extra Insights
+                    </h3>
+                    <div class="extra-results">
+                        <div class="result-box">
+                            <h3><i class="fas fa-gift"></i> Secret Truth</h3>
+                            <p id="secretResult">You're amazing but don't admit it 😌</p>
+                        </div>
+                        
+                        <div class="result-box">
+                            <h3><i class="fas fa-robot"></i> AI Prediction</h3>
+                            <p id="aiPrediction">Tomorrow will be your lucky day! ✨</p>
+                        </div>
+                        
+                        <div class="result-box">
+                            <h3><i class="fas fa-users"></i> People Say</h3>
+                            <p id="peopleThink">"This person is hilarious!" 😂</p>
+                        </div>
+                        
+                        <div class="result-box">
+                            <h3><i class="fas fa-tv"></i> Character Match</h3>
+                            <p id="cartoonMatch">You're 85% like Shinchan! 👦</p>
+                        </div>
+                        
+                        <div class="result-box">
+                            <h3><i class="fas fa-smile"></i> Emoji Analysis</h3>
+                            <p id="emojiBreakdown">😂 = Fun lover, chaos creator</p>
+                        </div>
+                        
+                        <div class="result-box">
+                            <h3><i class="fas fa-lightbulb"></i> Daily Advice</h3>
+                            <p id="funnyAdvice">Drink water and laugh today! 💦😂</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Compatibility -->
+                    <div style="margin: 30px 0; text-align: center;">
+                        <h3 style="color: var(--pink); margin-bottom: 15px;">
+                            <i class="fas fa-heart"></i> Best Matches With
+                        </h3>
+                        <div id="compatibility" style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;"></div>
+                    </div>
+                    
+                    <!-- Share Card -->
+                    <div class="share-card-container">
+                        <div class="share-card" id="shareCard">
+                            <div class="share-title">🌟 Your Personality Card</div>
+                            <div class="share-content">
+                                <div class="share-emoji" id="cardEmoji">😈</div>
+                                <div class="card-details">
+                                    <div class="card-item">
+                                        <span class="card-label">Personality:</span>
+                                        <span class="card-value" id="cardType">Emoji Beast</span>
+                                    </div>
+                                    <div class="card-item">
+                                        <span class="card-label">Fun Level:</span>
+                                        <span class="card-value" id="cardFunny">92%</span>
+                                    </div>
+                                    <div class="card-item">
+                                        <span class="card-label">Character Match:</span>
+                                        <span class="card-value" id="cardCartoon">Shinchan</span>
+                                    </div>
+                                    <div class="card-item">
+                                        <span class="card-label">Lucky Color:</span>
+                                        <span class="card-value">
+                                            <span id="cardColorName">Red</span>
+                                            <span class="lucky-color" id="cardColor"></span>
+                                        </span>
+                                    </div>
+                                    <div class="card-item">
+                                        <span class="card-label">Zodiac Match:</span>
+                                        <span class="card-value" id="cardZodiac">Leo ♌</span>
+                                    </div>
+                                    <div class="card-item">
+                                        <span class="card-label">Test Date:</span>
+                                        <span class="card-value" id="cardDate">Today</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="share-buttons">
+                                <button class="btn-share" onclick="shareResults()">
+                                    <i class="fas fa-share-alt"></i> Share Results
+                                </button>
+                                <button class="btn-download" onclick="saveResults()">
+                                    <i class="fas fa-download"></i> Save Card
+                                </button>
+                                <button class="btn-share" onclick="shareOnWhatsApp()" style="background: linear-gradient(135deg, #25D366, #128C7E);">
+                                    <i class="fab fa-whatsapp"></i> WhatsApp
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Action Buttons -->
+                    <div style="margin-top: 30px;">
+                        <button class="btn-restart" onclick="restartTest()">
+                            <i class="fas fa-redo"></i> Retake Test
+                        </button>
+                    </div>
+                    
+                    <div class="footer-note">
+                        <p>✨ This test is for entertainment purposes. Share with friends and spread laughter! 😂</p>
+                        <p style="margin-top: 10px; font-size: 0.8rem;">Made with ❤️ for fun-loving people!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Elements -->
+    <audio id="clickSound" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-select-click-1109.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="successSound" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-winning-chimes-2015.mp3" type="audio/mpeg">
+    </audio>
+    
+    <script>
+        // लोडिंग पेज फंक्शनलिटी
+        const loadingTips = [
+            "Tip: Be honest for the most accurate results!",
+            "Tip: Don't overthink - go with your first instinct!",
+            "Tip: This test is 100% fun and confidential!",
+            "Tip: Share your results with friends for laughs!",
+            "Tip: Your personality type will surprise you!",
+            "Tip: This test gets more accurate with each question!"
+        ];
+        
+        let loadProgress = 0;
+        const loadingBar = document.getElementById('loadingBar');
+        const loadingPercent = document.getElementById('loadingPercent');
+        const loadingTip = document.getElementById('loadingTip');
+        
+        // लोडिंग प्रोग्रेस बार अपडेट करें
+        function updateLoadingProgress() {
+            if (loadProgress < 100) {
+                loadProgress += 1;
+                loadingBar.style.width = loadProgress + '%';
+                loadingPercent.textContent = loadProgress + '%';
+                
+                // हर 15% पर टिप बदलें
+                if (loadProgress % 15 === 0) {
+                    loadingTip.textContent = loadingTips[Math.floor(Math.random() * loadingTips.length)];
+                }
+                
+                // अगले फ्रेम के लिए रिक्वेस्ट करें
+                requestAnimationFrame(updateLoadingProgress);
+            } else {
+                // लोडिंग पूरी होने पर मुख्य कंटेंट दिखाएं
+                setTimeout(showMainContent, 500);
+            }
+        }
+        
+        // मुख्य कंटेंट दिखाएं
+        function showMainContent() {
+            const loadingPage = document.getElementById('loadingPage');
+            const mainContent = document.getElementById('mainContent');
+            
+            // लोडिंग पेज को फेड आउट करें
+            loadingPage.style.opacity = '0';
+            
+            setTimeout(() => {
+                // लोडिंग पेज हटाएं और मुख्य कंटेंट दिखाएं
+                loadingPage.style.display = 'none';
+                mainContent.style.display = 'block';
+                
+                // थोड़ी देर बाद ओपेसिटी बढ़ाएं स्मूथ ट्रांजिशन के लिए
+                setTimeout(() => {
+                    mainContent.style.opacity = '1';
+                    // मुख्य वेबसाइट इनिशियलाइज़ करें
+                    initTest();
+                }, 50);
+            }, 500);
+        }
+        
+        // लोडिंग शुरू करें
+        setTimeout(() => {
+            updateLoadingProgress();
+        }, 500);
+        
+        // Enhanced Test Data
+        const questions = [
+            {
+                question: "1. जब कोई बोरिंग joke सुनाए, तो आप?",
+                options: [
+                    { text: "😂 Forced हंसी देते हैं", emoji: "😂", scores: { funny: 8, sweet: 9, overthink: 2, drama: 5, attitude: 3, energy: 7, smart: 4 } },
+                    { text: "😐 Polite smile करके चुप", emoji: "😐", scores: { funny: 3, sweet: 7, overthink: 6, drama: 2, attitude: 5, energy: 4, smart: 7 } },
+                    { text: "🤣 Better joke सुनाते हैं", emoji: "🤣", scores: { funny: 9, sweet: 3, overthink: 2, drama: 7, attitude: 8, energy: 8, smart: 6 } },
+                    { text: "🤔 Analyze करते हैं", emoji: "🤔", scores: { funny: 5, sweet: 4, overthink: 10, drama: 3, attitude: 6, energy: 5, smart: 9 } }
+                ]
+            },
+            {
+                question: "2. Party में आपकी role?",
+                options: [
+                    { text: "🥳 Party का soul", emoji: "🥳", scores: { funny: 9, sweet: 6, overthink: 1, drama: 8, attitude: 7, energy: 10, smart: 3 } },
+                    { text: "😊 Small group chatter", emoji: "😊", scores: { funny: 6, sweet: 8, overthink: 4, drama: 3, attitude: 5, energy: 6, smart: 6 } },
+                    { text: "😎 Cool observer", emoji: "😎", scores: { funny: 4, sweet: 3, overthink: 7, drama: 5, attitude: 9, energy: 4, smart: 8 } },
+                    { text: "🍕 Food explorer", emoji: "🍕", scores: { funny: 7, sweet: 5, overthink: 3, drama: 4, attitude: 4, energy: 5, smart: 5 } }
+                ]
+            },
+            {
+                question: "3. Stress में आप?",
+                options: [
+                    { text: "😭 Emotional breakdown", emoji: "😭", scores: { funny: 3, sweet: 8, overthink: 7, drama: 9, attitude: 2, energy: 3, smart: 4 } },
+                    { text: "🧠 Overthink everything", emoji: "🧠", scores: { funny: 4, sweet: 4, overthink: 10, drama: 5, attitude: 6, energy: 4, smart: 8 } },
+                    { text: "😂 Hide with humor", emoji: "😂", scores: { funny: 9, sweet: 5, overthink: 6, drama: 7, attitude: 7, energy: 6, smart: 5 } },
+                    { text: "😤 Get frustrated", emoji: "😤", scores: { funny: 2, sweet: 2, overthink: 5, drama: 8, attitude: 8, energy: 5, smart: 3 } }
+                ]
+            },
+            {
+                question: "4. Favorite entertainment?",
+                options: [
+                    { text: "🎬 Comedy movies/shows", emoji: "🎬", scores: { funny: 9, sweet: 5, overthink: 3, drama: 6, attitude: 6, energy: 7, smart: 5 } },
+                    { text: "📚 Reading/learning", emoji: "📚", scores: { funny: 4, sweet: 5, overthink: 9, drama: 2, attitude: 7, energy: 5, smart: 10 } },
+                    { text: "🎮 Gaming/social media", emoji: "🎮", scores: { funny: 7, sweet: 4, overthink: 5, drama: 4, attitude: 6, energy: 6, smart: 6 } },
+                    { text: "🎨 Creative projects", emoji: "🎨", scores: { funny: 6, sweet: 7, overthink: 7, drama: 5, attitude: 5, energy: 6, smart: 7 } }
+                ]
+            },
+            {
+                question: "5. Friends describe you as?",
+                options: [
+                    { text: "🤣 Always funny", emoji: "🤣", scores: { funny: 10, sweet: 6, overthink: 2, drama: 7, attitude: 6, energy: 8, smart: 4 } },
+                    { text: "💖 Super kind", emoji: "💖", scores: { funny: 5, sweet: 10, overthink: 5, drama: 3, attitude: 4, energy: 6, smart: 5 } },
+                    { text: "🧠 Very wise", emoji: "🧠", scores: { funny: 4, sweet: 6, overthink: 10, drama: 2, attitude: 7, energy: 5, smart: 9 } },
+                    { text: "😎 Cool attitude", emoji: "😎", scores: { funny: 6, sweet: 3, overthink: 4, drama: 5, attitude: 9, energy: 6, smart: 6 } }
+                ]
+            },
+            {
+                question: "6. Reaction to surprise gift?",
+                options: [
+                    { text: "😍 Super excited hug", emoji: "😍", scores: { funny: 7, sweet: 9, overthink: 1, drama: 8, attitude: 3, energy: 9, smart: 3 } },
+                    { text: "🥲 Emotional tears", emoji: "🥲", scores: { funny: 4, sweet: 10, overthink: 5, drama: 9, attitude: 2, energy: 5, smart: 4 } },
+                    { text: "😏 Cool thanks", emoji: "😏", scores: { funny: 5, sweet: 6, overthink: 4, drama: 3, attitude: 8, energy: 5, smart: 6 } },
+                    { text: "🤨 Suspicious mind", emoji: "🤨", scores: { funny: 3, sweet: 3, overthink: 9, drama: 4, attitude: 6, energy: 4, smart: 8 } }
+                ]
+            },
+            {
+                question: "7. Seeing someone sad?",
+                options: [
+                    { text: "🤗 Immediate comfort", emoji: "🤗", scores: { funny: 4, sweet: 10, overthink: 3, drama: 5, attitude: 3, energy: 6, smart: 5 } },
+                    { text: "😅 Cheer with joke", emoji: "😅", scores: { funny: 9, sweet: 7, overthink: 2, drama: 6, attitude: 5, energy: 7, smart: 4 } },
+                    { text: "🤔 Analyze why", emoji: "🤔", scores: { funny: 3, sweet: 5, overthink: 9, drama: 3, attitude: 6, energy: 4, smart: 8 } },
+                    { text: "😶 Don't know", emoji: "😶", scores: { funny: 2, sweet: 4, overthink: 7, drama: 2, attitude: 4, energy: 3, smart: 5 } }
+                ]
+            },
+            {
+                question: "8. Favorite emoji?",
+                options: [
+                    { text: "😂 Tears of joy", emoji: "😂", scores: { funny: 10, sweet: 5, overthink: 2, drama: 7, attitude: 5, energy: 8, smart: 4 } },
+                    { text: "🥰 Heart smile", emoji: "🥰", scores: { funny: 5, sweet: 10, overthink: 3, drama: 5, attitude: 4, energy: 6, smart: 5 } },
+                    { text: "🤨 Suspicious", emoji: "🤨", scores: { funny: 4, sweet: 3, overthink: 9, drama: 3, attitude: 7, energy: 4, smart: 8 } },
+                    { text: "😎 Cool shades", emoji: "😎", scores: { funny: 6, sweet: 4, overthink: 4, drama: 4, attitude: 9, energy: 6, smart: 6 } }
+                ]
+            },
+            {
+                question: "9. When you make mistake?",
+                options: [
+                    { text: "😅 Joke about it", emoji: "😅", scores: { funny: 9, sweet: 6, overthink: 3, drama: 5, attitude: 7, energy: 6, smart: 5 } },
+                    { text: "😔 Apologize", emoji: "😔", scores: { funny: 3, sweet: 8, overthink: 7, drama: 6, attitude: 3, energy: 4, smart: 6 } },
+                    { text: "🤔 Analyze error", emoji: "🤔", scores: { funny: 4, sweet: 4, overthink: 10, drama: 3, attitude: 6, energy: 5, smart: 9 } },
+                    { text: "😤 Blame others", emoji: "😤", scores: { funny: 2, sweet: 2, overthink: 5, drama: 9, attitude: 8, energy: 5, smart: 3 } }
+                ]
+            },
+            {
+                question: "10. Weekend activities?",
+                options: [
+                    { text: "🎉 Party with friends", emoji: "🎉", scores: { funny: 8, sweet: 7, overthink: 2, drama: 7, attitude: 6, energy: 9, smart: 4 } },
+                    { text: "🧘‍♂️ Self-care", emoji: "🧘‍♂️", scores: { funny: 5, sweet: 6, overthink: 6, drama: 3, attitude: 5, energy: 5, smart: 6 } },
+                    { text: "🤔 Life thoughts", emoji: "🤔", scores: { funny: 3, sweet: 4, overthink: 10, drama: 2, attitude: 7, energy: 4, smart: 9 } },
+                    { text: "🛌 Sleep/binge", emoji: "🛌", scores: { funny: 6, sweet: 5, overthink: 4, drama: 4, attitude: 4, energy: 3, smart: 5 } }
+                ]
+            }
+        ];
+
+        // Enhanced Personality Types
+        const personalityTypes = [
+            { 
+                name: "Emoji King/Queen 👑", 
+                emoji: "👑", 
+                color: "#FFD700",
+                description: "You speak in emojis! Your phone keyboard is 90% emojis 😂",
+                details: "You're the life of every digital conversation. People love texting you because your messages are always fun and expressive!",
+                matches: ["Cute Disaster", "Walking Meme", "Chaos Master"],
+                zodiac: "Gemini ♊"
+            },
+            { 
+                name: "Cute Disaster 🥺💖", 
+                emoji: "🥺💖", 
+                color: "#FF69B4",
+                description: "Adorably chaotic! You're cute but your life is a meme 😅",
+                details: "You have that perfect balance of being absolutely adorable while simultaneously creating chaos everywhere you go.",
+                matches: ["Emoji King/Queen", "Happy Potato", "Pro Max Simp"],
+                zodiac: "Cancer ♋"
+            },
+            { 
+                name: "Overthinking Pro 🧠⚡", 
+                emoji: "🧠⚡", 
+                color: "#1E90FF",
+                description: "Your brain never stops! You analyze everything 🤔",
+                details: "You see patterns everywhere and think 10 steps ahead. Sometimes it's a superpower, sometimes it's exhausting!",
+                matches: ["Silent Killer", "Professional Daydreamer", "Chaos Master"],
+                zodiac: "Virgo ♍"
+            },
+            { 
+                name: "Silent Killer 😎", 
+                emoji: "😎", 
+                color: "#2F3542",
+                description: "Quiet but deadly funny! You drop one-liners that destroy everyone 😂",
+                details: "You don't say much, but when you do, it's either super wise or hilarious. People wait for your comments!",
+                matches: ["Overthinking Pro", "Walking Meme", "Chaos Master"],
+                zodiac: "Scorpio ♏"
+            },
+            { 
+                name: "Happy Potato 🥔✨", 
+                emoji: "🥔✨", 
+                color: "#FFA502",
+                description: "Simple, happy, and loves comfort food! Your vibe is cozy 🥰",
+                details: "You find joy in simple things. Good food, cozy blankets, and funny memes are your happiness ingredients!",
+                matches: ["Cute Disaster", "Pro Max Simp", "Walking Comedy"],
+                zodiac: "Taurus ♉"
+            },
+            { 
+                name: "Walking Meme 🚶‍♂️😂", 
+                emoji: "🚶‍♂️😂", 
+                color: "#FFD700",
+                description: "Your life is a meme collection! Everything you do is screenshot-worthy 📸",
+                details: "People save your texts and quotes. You're basically a living, breathing internet meme!",
+                matches: ["Emoji King/Queen", "Silent Killer", "Walking Comedy"],
+                zodiac: "Sagittarius ♐"
+            },
+            { 
+                name: "Pro Daydreamer 🌈", 
+                emoji: "🌈", 
+                color: "#9C27B0",
+                description: "Professional imagination user! You live in your own beautiful world 🌟",
+                details: "Your imagination is your superpower. You can create entire stories in your head while staring at a wall!",
+                matches: ["Overthinking Pro", "Chaos Master", "Cute Disaster"],
+                zodiac: "Pisces ♓"
+            },
+            { 
+                name: "Pro Max Simp 💘", 
+                emoji: "💘", 
+                color: "#FF6B81",
+                description: "Ultimate romantic! You believe in grand gestures and true love ✨",
+                details: "You're the friend who gives the best relationship advice and believes in fairy tale endings (with a modern twist!).",
+                matches: ["Cute Disaster", "Happy Potato", "Walking Comedy"],
+                zodiac: "Libra ♎"
+            },
+            { 
+                name: "Walking Comedy Show 🎭🤣", 
+                emoji: "🎭🤣", 
+                color: "#FF6348",
+                description: "Mobile stand-up comedy! You turn every moment into a comedy scene 😆",
+                details: "You could make a grocery shopping trip entertaining. People love being around you because you make everything fun!",
+                matches: ["Walking Meme", "Emoji King/Queen", "Silent Killer"],
+                zodiac: "Leo ♌"
+            },
+            { 
+                name: "Chaos Master 🌪️✨", 
+                emoji: "🌪️✨", 
+                color: "#00D2D3",
+                description: "Organized chaos expert! You thrive in madness and create order from it 🌀",
+                details: "You're the friend who can handle any crisis with a smile. Chaos doesn't scare you - you dance in it!",
+                matches: ["Overthinking Pro", "Walking Comedy", "Pro Daydreamer"],
+                zodiac: "Aquarius ♒"
+            }
+        ];
+
+        // Other data arrays remain similar but enhanced...
+        const secretResults = [
+            "You're secretly a softie but act tough 😌",
+            "People think you're confident but you overthink everything 😂",
+            "Your vibe = organized chaos + unexpected wisdom ✨",
+            "You pretend to be cool but you're actually a romantic 💘",
+            "You make everyone laugh but need quiet time to recharge 🥲",
+            "You seem simple but have layers like an onion 🧅"
+        ];
+
+        const aiPredictions = [
+            "Great opportunity coming this week! ✨",
+            "You'll make someone very happy tomorrow 😊",
+            "Unexpected laughter in your near future! 😂",
+            "A surprise message will make your day 📱",
+            "Your creative idea will be appreciated 🎨",
+            "Good news is on the way! 📈"
+        ];
+
+        const peopleThink = [
+            "Friends: This person is hilarious! 😂",
+            "Crush: So mysterious and funny 🥰",
+            "Parents: When will they get serious? 😅",
+            "Best Friend: My partner in crime! 🤝",
+            "Siblings: Annoying but lovable 😜",
+            "Colleagues: Makes work fun! 🎉"
+        ];
+
+        const cartoonMatches = [
+            { name: "Shinchan", match: "85%", emoji: "👦", reason: "Mischievous and funny" },
+            { name: "Doraemon", match: "75%", emoji: "🐱", reason: "Helpful and smart" },
+            { name: "Motu Patlu", match: "80%", emoji: "👨👨", reason: "Always in funny situations" },
+            { name: "Tom & Jerry", match: "70%", emoji: "🐱🐭", reason: "Playful and competitive" },
+            { name: "Pikachu", match: "90%", emoji: "⚡", reason: "Energetic and cute" },
+            { name: "Mr. Bean", match: "88%", emoji: "🤪", reason: "Unintentionally funny" }
+        ];
+
+        const emojiBreakdowns = [
+            "😂 → You find humor in everything",
+            "😎 → Cool exterior, warm heart",
+            "🥲 → Emotional but strong",
+            "🤨 → Curious and analytical",
+            "💖 → Loving and caring",
+            "🧠 → Intellectual and thoughtful"
+        ];
+
+        const funnyAdvice = [
+            "Today: Eat something yummy and laugh! 🍕😂",
+            "Advice: Don't overthink... unless you enjoy it! 🤔",
+            "Reminder: You're awesome just as you are! 🌟",
+            "Tip: Share a meme with a friend today! 📱",
+            "Challenge: Make one person smile today! 😊",
+            "Wisdom: Life is short, enjoy the ride! 🎢"
+        ];
+
+        const zodiacSigns = ["Aries ♈", "Taurus ♉", "Gemini ♊", "Cancer ♋", "Leo ♌", "Virgo ♍", "Libra ♎", "Scorpio ♏", "Sagittarius ♐", "Capricorn ♑", "Aquarius ♒", "Pisces ♓"];
+        
+        const luckyColors = [
+            { name: "Golden", color: "#FFD700", meaning: "Success & Joy" },
+            { name: "Pink", color: "#FF69B4", meaning: "Love & Friendship" },
+            { name: "Blue", color: "#1E90FF", meaning: "Peace & Wisdom" },
+            { name: "Red", color: "#FF4757", meaning: "Energy & Passion" },
+            { name: "Purple", color: "#9C27B0", meaning: "Creativity & Magic" },
+            { name: "Green", color: "#2ECC71", meaning: "Growth & Harmony" },
+            { name: "Orange", color: "#FF9800", meaning: "Fun & Optimism" },
+            { name: "Teal", color: "#00D2D3", meaning: "Balance & Calm" }
+        ];
+
+        // Global Variables
+        let currentStep = 0;
+        let userAnswers = [];
+        let totalScores = { funny: 0, sweet: 0, overthink: 0, drama: 0, attitude: 0, energy: 0, smart: 0 };
+        let selectedOptions = [];
+        let userPersonalityType = null;
+        let soundEnabled = true;
+        let darkMode = false;
+
+        // Initialize Everything
+        function initTest() {
+            createParticles();
+            createEmojiRain();
+            generateQuestions();
+            updateProgress(0);
+            
+            // Set today's date
+            const today = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('cardDate').textContent = today.toLocaleDateString('hi-IN', options);
+        }
+
+        // Create Particles Background
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const colors = ['#FFD700', '#FF69B4', '#1E90FF', '#2ECC71', '#9C27B0', '#FF9800'];
+            
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.width = `${Math.random() * 30 + 10}px`;
+                particle.style.height = particle.style.width;
+                particle.style.left = `${Math.random() * 100}vw`;
+                particle.style.top = `${Math.random() * 100}vh`;
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.opacity = Math.random() * 0.3 + 0.1;
+                particle.style.animationDuration = `${Math.random() * 30 + 20}s`;
+                particle.style.animationDelay = `${Math.random() * 5}s`;
+                container.appendChild(particle);
+            }
+        }
+
+        // Create Emoji Rain
+        function createEmojiRain() {
+            const container = document.getElementById('emojiRain');
+            const emojis = ['😂', '🤣', '😎', '🥰', '😈', '✨', '💖', '🧠', '🥔', '🌈', '💘', '😭', '🤔', '🥲', '🤨', '🎉', '🎭', '👑', '⚡', '🌟'];
+            
+            for (let i = 0; i < 40; i++) {
+                const emoji = document.createElement('div');
+                emoji.className = 'emoji';
+                emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                emoji.style.left = `${Math.random() * 100}vw`;
+                emoji.style.fontSize = `${Math.random() * 20 + 20}px`;
+                emoji.style.color = ['#FFD700', '#FF69B4', '#1E90FF', '#2ECC71'][Math.floor(Math.random() * 4)];
+                emoji.style.animationDuration = `${Math.random() * 5 + 3}s`;
+                emoji.style.animationDelay = `${Math.random() * 5}s`;
+                container.appendChild(emoji);
+            }
+        }
+
+        // Generate Questions
+        function generateQuestions() {
+            const container = document.getElementById('questionsContainer');
+            container.innerHTML = '';
+            
+            questions.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question-step';
+                questionDiv.id = `question${index}`;
+                questionDiv.style.display = 'none';
+                
+                questionDiv.innerHTML = `
+                    <div class="question">${q.question}</div>
+                    <div class="options">
+                        ${q.options.map((opt, optIndex) => `
+                            <div class="option" onclick="selectOption(${index}, ${optIndex})" id="q${index}opt${optIndex}">
+                                <div class="option-emoji">${opt.emoji}</div>
+                                <div>${opt.text}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="buttons">
+                        ${index > 0 ? `<button class="btn-prev" onclick="prevQuestion()"><i class="fas fa-arrow-left"></i> Previous</button>` : '<div></div>'}
+                        <button class="btn-next" onclick="nextQuestion()" id="nextBtn${index}">
+                            ${index < questions.length - 1 ? 'Next <i class="fas fa-arrow-right"></i>' : 'See Results <i class="fas fa-trophy"></i>'}
+                        </button>
+                    </div>
+                `;
+                
+                container.appendChild(questionDiv);
+            });
+            
+            document.getElementById('question0').style.display = 'block';
+        }
+
+        // Play Sound
+        function playSound(type) {
+            if (!soundEnabled) return;
+            
+            const sound = document.getElementById(type === 'click' ? 'clickSound' : 'successSound');
+            sound.currentTime = 0;
+            sound.play().catch(e => console.log("Audio play failed:", e));
+        }
+
+        // Start Test
+        function startTest() {
+            playSound('click');
+            document.getElementById('step0').classList.remove('active');
+            document.getElementById('questionsContainer').classList.add('active');
+            document.getElementById('questionsContainer').style.display = 'block';
+            updateProgress(0);
+        }
+
+        // Select Option
+        function selectOption(qIndex, optIndex) {
+            playSound('click');
+            
+            const options = document.querySelectorAll(`#question${qIndex} .option`);
+            options.forEach(opt => opt.classList.remove('selected'));
+            
+            document.getElementById(`q${qIndex}opt${optIndex}`).classList.add('selected');
+            userAnswers[qIndex] = optIndex;
+            selectedOptions[qIndex] = questions[qIndex].options[optIndex];
+            
+            const nextBtn = document.getElementById(`nextBtn${qIndex}`);
+            nextBtn.disabled = false;
+            nextBtn.style.opacity = 1;
+        }
+
+        // Next Question
+        function nextQuestion() {
+            if (userAnswers[currentStep] === undefined) {
+                alert('Please select an option to continue!');
+                return;
+            }
+            
+            playSound('click');
+            document.getElementById(`question${currentStep}`).style.display = 'none';
+            
+            if (currentStep >= questions.length - 1) {
+                calculateResults();
+                return;
+            }
+            
+            currentStep++;
+            document.getElementById(`question${currentStep}`).style.display = 'block';
+            updateProgress(currentStep);
+        }
+
+        // Previous Question
+        function prevQuestion() {
+            if (currentStep === 0) return;
+            playSound('click');
+            
+            document.getElementById(`question${currentStep}`).style.display = 'none';
+            currentStep--;
+            document.getElementById(`question${currentStep}`).style.display = 'block';
+            updateProgress(currentStep);
+        }
+
+        // Update Progress
+        function updateProgress(step) {
+            const progress = ((step + 1) / questions.length) * 100;
+            document.getElementById('progressFill').style.width = `${progress}%`;
+            document.getElementById('progressText').textContent = `Question ${step + 1} / ${questions.length}`;
+            document.getElementById('progressPercent').textContent = `${Math.round(progress)}%`;
+        }
+
+        // Calculate Results
+        function calculateResults() {
+            playSound('success');
+            
+            totalScores = { funny: 0, sweet: 0, overthink: 0, drama: 0, attitude: 0, energy: 0, smart: 0 };
+            
+            selectedOptions.forEach(option => {
+                for (const key in option.scores) {
+                    totalScores[key] += option.scores[key];
+                }
+            });
+            
+            for (const key in totalScores) {
+                totalScores[key] = Math.min(100, Math.round((totalScores[key] / (questions.length * 10)) * 100));
+            }
+            
+            const maxScore = Math.max(...Object.values(totalScores));
+            let personalityIndex;
+            
+            if (maxScore === totalScores.funny) personalityIndex = 5;
+            else if (maxScore === totalScores.sweet) personalityIndex = 1;
+            else if (maxScore === totalScores.overthink) personalityIndex = 2;
+            else if (maxScore === totalScores.attitude) personalityIndex = 3;
+            else if (maxScore === totalScores.energy) personalityIndex = 8;
+            else if (maxScore === totalScores.smart) personalityIndex = 2;
+            else personalityIndex = Math.floor(Math.random() * personalityTypes.length);
+            
+            userPersonalityType = personalityTypes[personalityIndex];
+            showResults();
+        }
+
+        // Show Results with Animations
+        function showResults() {
+            document.getElementById('questionsContainer').classList.remove('active');
+            document.getElementById('questionsContainer').style.display = 'none';
+            
+            const resultStep = document.getElementById('stepResult');
+            resultStep.classList.add('active');
+            
+            // Show celebration
+            document.getElementById('celebrationMessage').style.display = 'block';
+            
+            // Set personality type
+            document.getElementById('typeName').textContent = userPersonalityType.name;
+            document.getElementById('typeDescription').textContent = userPersonalityType.description;
+            
+            // Set background color
+            document.body.style.background = `linear-gradient(135deg, ${userPersonalityType.color}20 0%, #16213e 100%)`;
+            
+            // Generate scores
+            const scoresContainer = document.getElementById('scoresContainer');
+            scoresContainer.innerHTML = '';
+            
+            const scoreLabels = {
+                funny: { label: "Funny Level", emoji: "😂" },
+                sweet: { label: "Sweetness", emoji: "💖" },
+                overthink: { label: "Overthinking", emoji: "🧠" },
+                drama: { label: "Drama Level", emoji: "🎭" },
+                attitude: { label: "Attitude", emoji: "😎" },
+                energy: { label: "Energy", emoji: "⚡" },
+                smart: { label: "Smartness", emoji: "🌟" }
+            };
+            
+            for (const key in totalScores) {
+                const scoreDiv = document.createElement('div');
+                scoreDiv.className = 'score';
+                scoreDiv.innerHTML = `
+                    <div class="score-label">
+                        <span>${scoreLabels[key].emoji}</span>
+                        <span>${scoreLabels[key].label}: ${totalScores[key]}%</span>
+                    </div>
+                    <div class="score-bar">
+                        <div class="score-fill" style="width: ${totalScores[key]}%"></div>
+                    </div>
+                `;
+                scoresContainer.appendChild(scoreDiv);
+            }
+            
+            // Set detailed analysis
+            document.getElementById('detailedAnalysis').innerHTML = `
+                <p>${userPersonalityType.details}</p>
+                <p style="margin-top: 10px;"><strong>Strengths:</strong> Great sense of humor, creative thinking, emotional intelligence</p>
+                <p style="margin-top: 10px;"><strong>Growth Areas:</strong> Sometimes overthink small things, need more self-care time</p>
+            `;
+            
+            // Set random results
+            document.getElementById('secretResult').textContent = secretResults[Math.floor(Math.random() * secretResults.length)];
+            document.getElementById('aiPrediction').textContent = aiPredictions[Math.floor(Math.random() * aiPredictions.length)];
+            document.getElementById('peopleThink').textContent = peopleThink[Math.floor(Math.random() * peopleThink.length)];
+            
+            const cartoonMatch = cartoonMatches[Math.floor(Math.random() * cartoonMatches.length)];
+            document.getElementById('cartoonMatch').textContent = `You're ${cartoonMatch.match} like ${cartoonMatch.name} ${cartoonMatch.emoji}`;
+            
+            document.getElementById('emojiBreakdown').textContent = emojiBreakdowns[Math.floor(Math.random() * emojiBreakdowns.length)];
+            document.getElementById('funnyAdvice').textContent = funnyAdvice[Math.floor(Math.random() * funnyAdvice.length)];
+            
+            // Set compatibility
+            const compatibilityDiv = document.getElementById('compatibility');
+            compatibilityDiv.innerHTML = '';
+            userPersonalityType.matches.forEach(match => {
+                const matchDiv = document.createElement('div');
+                matchDiv.style.background = 'rgba(255,255,255,0.1)';
+                matchDiv.style.padding = '10px 15px';
+                matchDiv.style.borderRadius = '15px';
+                matchDiv.style.border = '2px solid rgba(255,255,255,0.2)';
+                matchDiv.innerHTML = `<strong>${match}</strong><br><small>Best Match</small>`;
+                compatibilityDiv.appendChild(matchDiv);
+            });
+            
+            // Set share card
+            document.getElementById('cardEmoji').textContent = userPersonalityType.emoji;
+            document.getElementById('cardType').textContent = userPersonalityType.name.split(' ')[0];
+            document.getElementById('cardFunny').textContent = `${totalScores.funny}%`;
+            document.getElementById('cardCartoon').textContent = cartoonMatch.name;
+            document.getElementById('cardZodiac').textContent = userPersonalityType.zodiac;
+            
+            const luckyColor = luckyColors[Math.floor(Math.random() * luckyColors.length)];
+            document.getElementById('cardColorName').textContent = luckyColor.name;
+            document.getElementById('cardColor').style.backgroundColor = luckyColor.color;
+            
+            // Trigger animations
+            setTimeout(() => {
+                const scoreFills = document.querySelectorAll('.score-fill');
+                scoreFills.forEach((fill, index) => {
+                    const width = fill.style.width;
+                    fill.style.width = '0%';
+                    setTimeout(() => {
+                        fill.style.width = width;
+                    }, index * 100);
+                });
+            }, 500);
+            
+            // Show confetti
+            setTimeout(showConfetti, 1000);
+        }
+
+        // Create Confetti
+        function createConfetti() {
+            const container = document.getElementById('confettiContainer');
+            container.innerHTML = '';
+            container.style.display = 'block';
+            
+            const colors = ['#FFD700', '#FF69B4', '#1E90FF', '#2ECC71', '#9C27B0', '#FF9800', '#00D2D3'];
+            
+            for (let i = 0; i < 150; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = `${Math.random() * 100}vw`;
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = `${Math.random() * 2}s`;
+                confetti.style.animationDuration = `${Math.random() * 3 + 2}s`;
+                confetti.style.width = `${Math.random() * 10 + 5}px`;
+                confetti.style.height = `${Math.random() * 10 + 5}px`;
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                container.appendChild(confetti);
+            }
+            
+            setTimeout(() => {
+                container.style.display = 'none';
+            }, 5000);
+        }
+
+        // Share Results
+        function shareResults() {
+            playSound('click');
+            const text = `My Personality Type: ${userPersonalityType.name}\nFun Level: ${totalScores.funny}%\nCharacter Match: ${document.getElementById('cardCartoon').textContent}\n\nTake the test: ${window.location.href}`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'My Personality Test Results',
+                    text: text,
+                    url: window.location.href
+                });
+            } else {
+                navigator.clipboard.writeText(text).then(() => {
+                    alert('Results copied! Share with your friends!');
+                });
+            }
+        }
+
+        // Share on WhatsApp
+        function shareOnWhatsApp() {
+            playSound('click');
+            const text = `*My Personality Test Results*%0A%0A` +
+                        `🎭 *Type:* ${userPersonalityType.name}%0A` +
+                        `😂 *Fun Level:* ${totalScores.funny}%25%0A` +
+                        `👥 *Character Match:* ${document.getElementById('cardCartoon').textContent}%0A` +
+                        `🎨 *Lucky Color:* ${document.getElementById('cardColorName').textContent}%0A%0A` +
+                        `*Take the test here:* ${window.location.href}`;
+            
+            window.open(`https://wa.me/?text=${text}`, '_blank');
+        }
+
+        // Save Results
+        function saveResults() {
+            playSound('click');
+            alert('Screenshot this card to save your results! 📸\n\nTip: Use your phone\'s screenshot feature.');
+        }
+
+        // Toggle Dark Mode
+        function toggleDarkMode() {
+            darkMode = !darkMode;
+            document.body.style.background = darkMode 
+                ? 'linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0d0d0d 100%)'
+                : 'linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%)';
+        }
+
+        // Toggle Sound
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.querySelector('.fa-volume-up');
+            icon.className = soundEnabled ? 'fas fa-volume-up' : 'fas fa-volume-mute';
+        }
+
+        // Show Confetti
+        function showConfetti() {
+            playSound('success');
+            createConfetti();
+        }
+
+        // Restart Test
+        function restartTest() {
+            playSound('click');
+            currentStep = 0;
+            userAnswers = [];
+            totalScores = { funny: 0, sweet: 0, overthink: 0, drama: 0, attitude: 0, energy: 0, smart: 0 };
+            selectedOptions = [];
+            userPersonalityType = null;
+            
+            document.getElementById('stepResult').classList.remove('active');
+            document.getElementById('step0').classList.add('active');
+            
+            document.body.style.background = 'linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%)';
+            
+            const options = document.querySelectorAll('.option');
+            options.forEach(opt => opt.classList.remove('selected'));
+            
+            updateProgress(0);
+            document.querySelectorAll('.question-step').forEach((step, index) => {
+                step.style.display = index === 0 ? 'block' : 'none';
+            });
+            
+            document.getElementById('celebrationMessage').style.display = 'none';
+        }
+
+        // Initialize on load
+        // Note: initTest is now called from showMainContent function
+        
+        // Prevent accidental refresh
+        window.addEventListener('beforeunload', (e) => {
+            if (currentStep > 0 && currentStep < questions.length) {
+                e.preventDefault();
+                e.returnValue = '';
+            }
+        });
+    </script>
+</body>
+</html>
